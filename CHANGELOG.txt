@@ -1,0 +1,27 @@
+OneDrive Guardian - histórico de versões
+=========================================
+Mais recente no topo. Datas no formato MM/dd/yyyy.
+
+v0.2 - 11/29/2026
+- Corrigido: o script falhava ao iniciar no PowerShell 5.1 (caminho da pasta do script vinha vazio).
+- Corrigido: erro "propriedade Count não encontrada" quando havia 0 ou 1 processo/documento.
+- Corrigido: OneDrive.exe agora é encontrado também em C:\Program Files\Microsoft OneDrive
+  (antes só procurava em AppData; o reinício teria falhado neste PC).
+- Detecção nova: o sinal principal é um arquivo sentinela em OneDrive\.onedrive-guardian\.
+  Se ele não subir para a nuvem em 60 min, o OneDrive é considerado travado.
+- O relatório interno do OneDrive (SyncDiagnostics.log) só é usado se tiver menos de 20 min,
+  porque o OneDrive pode passar muito tempo sem atualizá-lo.
+- A checagem "arquivo sendo gravado" agora olha só documentos (Word, Excel, PowerPoint, PDF...)
+  e ignora pastas de programação (node_modules, .git etc.), que adiavam o reinício para sempre.
+- Adiamentos de reinício são registrados no log no máximo a cada 30 min.
+
+v0.1 - 11/29/2026
+- Primeira versão: script PowerShell executado a cada 5 min por Tarefa Agendada, sem janela.
+- Detecta OneDrive travado pelo relatório interno do OneDrive.
+- Antes de reiniciar, adia se houver documento do Office não salvo, download em andamento
+  ou arquivo sendo gravado.
+- Fecha o OneDrive de forma normal (/shutdown) e reabre em segundo plano (/background).
+- Limite de 4 reinícios por dia e espera de 90 min entre reinícios.
+- Log em OneDriveGuardian-log.txt, uma linha por ação, data MM/dd/yyyy hh:mm AM/PM.
+- Modo simulação ligado por padrão. Modo -Diagnostico (somente leitura).
+- Install.ps1 e Uninstall.ps1.

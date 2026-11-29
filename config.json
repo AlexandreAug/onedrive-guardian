@@ -1,0 +1,36 @@
+{
+  "_comentario": "Configuração do OneDrive Guardian. Tempos em minutos. Depois de editar, não precisa reinstalar: vale na próxima verificação.",
+
+  "ModoSimulacao": true,
+  "_ModoSimulacao": "true = só registra no log o que faria, sem reiniciar nada. Mude para false depois de 1 ou 2 dias de observação.",
+
+  "MinutosTravadoAntesDeAgir": 60,
+  "_MinutosTravadoAntesDeAgir": "Tempo contínuo em 'buscando alterações' (ou com envios pendentes) SEM nenhum progresso antes de reiniciar.",
+
+  "MinutosEsperaAposReinicio": 90,
+  "_MinutosEsperaAposReinicio": "Depois de um reinício o OneDrive refaz a varredura (no seu PC são ~208 mil arquivos). Não agir de novo antes disso.",
+
+  "MaxReiniciosPor24h": 4,
+
+  "IniciarSeOneDriveFechado": true,
+  "_IniciarSeOneDriveFechado": "Se o OneDrive não estiver rodando, abre em segundo plano.",
+
+  "AdiarSeOfficeComAlteracoesNaoSalvas": true,
+  "AdiarSeArquivoModificadoNosUltimosSegundos": 120,
+  "_AdiarSeArquivoModificadoNosUltimosSegundos": "Não reinicia se algum arquivo da pasta OneDrive foi alterado há menos que isso (alguém está gravando).",
+
+  "SegundosParaFecharOneDrive": 90,
+  "ForcarFechamentoSeNaoFechar": false,
+  "_ForcarFechamentoSeNaoFechar": "false = se o OneDrive não fechar sozinho (/shutdown), desiste e registra no log em vez de matar o processo.",
+
+  "UsarArquivoSentinela": false,
+  "_UsarArquivoSentinela": "Cria um arquivo minúsculo em OneDrive\\.onedrive-guardian\\ e verifica se ele sobe para a nuvem. Fica desligado até calibrarmos no seu PC.",
+  "MinutosSentinelaSemSubir": 30,
+  "ValoresSentinelaSincronizado": [],
+
+  "FormatoDataLog": "MM/dd/yyyy hh:mm tt",
+  "_FormatoDataLog": "Exemplo: 11/29/2026 06:15 PM. Para o mês por extenso use 'MMMM/dd/yyyy hh:mm tt' (November/29/2026 06:15 PM).",
+  "ArquivoLog": "OneDriveGuardian-log.txt",
+  "TamanhoMaxLogMB": 5,
+  "RegistrarCadaVerificacao": false
+}

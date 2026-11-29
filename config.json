@@ -1,0 +1,42 @@
+{
+  "_comentario": "Configuração do OneDrive Guardian. Tempos em minutos. Depois de editar, não precisa reinstalar: vale na próxima verificação.",
+
+  "ModoSimulacao": true,
+  "_ModoSimulacao": "true = só registra no log o que faria, sem reiniciar nada. Mude para false depois de 1 ou 2 dias de observação.",
+
+  "MinutosTravadoAntesDeAgir": 60,
+  "_MinutosTravadoAntesDeAgir": "Quanto tempo o arquivo sentinela (ou um envio pendente) pode ficar sem subir para a nuvem antes de reiniciar.",
+
+  "MinutosEsperaAposReinicio": 90,
+  "_MinutosEsperaAposReinicio": "Depois de um reinício o OneDrive refaz a varredura (no seu PC são ~208 mil arquivos). Não agir de novo antes disso.",
+
+  "MaxReiniciosPor24h": 4,
+
+  "IniciarSeOneDriveFechado": true,
+  "_IniciarSeOneDriveFechado": "Se o OneDrive não estiver rodando, abre em segundo plano.",
+
+  "UsarArquivoSentinela": true,
+  "_UsarArquivoSentinela": "Mantém um arquivo minúsculo em OneDrive\\.onedrive-guardian\\sentinela.txt e verifica se ele sobe para a nuvem. É o sinal principal de travamento.",
+  "ValoresSentinelaSincronizado": [2],
+  "_ValoresSentinelaSincronizado": "Valor de System.StorageProviderState que significa 'sincronizado' (medido no seu PC: 2).",
+
+  "MinutosRelatorioValido": 20,
+  "_MinutosRelatorioValido": "O relatório interno do OneDrive (SyncDiagnostics.log) só é usado se tiver sido gravado há menos que isso.",
+
+  "AdiarSeOfficeComAlteracoesNaoSalvas": true,
+  "AdiarSeArquivoModificadoNosUltimosSegundos": 120,
+  "_AdiarSeArquivoModificadoNosUltimosSegundos": "Não reinicia se algum documento (extensões abaixo) da pasta OneDrive foi alterado há menos que isso.",
+  "ExtensoesVerificadasAntesDeReiniciar": [".doc", ".docx", ".docm", ".xls", ".xlsx", ".xlsm", ".ppt", ".pptx", ".pptm", ".one", ".vsdx", ".pdf"],
+  "PastasIgnoradas": ["node_modules", ".git", ".next", ".venv", "venv", "__pycache__", "bin", "obj", ".gradle", "target", "slprj", ".onedrive-guardian"],
+  "_PastasIgnoradas": "Pastas de programação mudam o tempo todo e não seguram o reinício.",
+
+  "SegundosParaFecharOneDrive": 90,
+  "ForcarFechamentoSeNaoFechar": false,
+  "_ForcarFechamentoSeNaoFechar": "false = se o OneDrive não fechar sozinho (/shutdown), desiste e registra no log em vez de matar o processo.",
+
+  "FormatoDataLog": "MM/dd/yyyy hh:mm tt",
+  "_FormatoDataLog": "Exemplo: 11/29/2026 03:23 PM. Para o mês por extenso use 'MMMM/dd/yyyy hh:mm tt' (November/29/2026 03:23 PM).",
+  "ArquivoLog": "OneDriveGuardian-log.txt",
+  "TamanhoMaxLogMB": 5,
+  "RegistrarCadaVerificacao": false
+}

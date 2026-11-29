@@ -20,6 +20,9 @@
   "ValoresSentinelaSincronizado": [2],
   "_ValoresSentinelaSincronizado": "Valor de System.StorageProviderState que significa 'sincronizado' (medido no seu PC: 2).",
 
+  "MBLidosPor5MinIndicaEnvio": 100,
+  "_MBLidosPor5MinIndicaEnvio": "Se o OneDrive ler pelo menos isso do disco a cada 5 min, ele está enviando arquivos (ex.: backup grande) e não é reiniciado.",
+
   "MinutosRelatorioValido": 20,
   "_MinutosRelatorioValido": "O relatório interno do OneDrive (SyncDiagnostics.log) só é usado se tiver sido gravado há menos que isso.",
 

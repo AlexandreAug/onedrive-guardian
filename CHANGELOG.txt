@@ -1,6 +1,12 @@
-OneDrive Guardian - histórico de versões
+﻿OneDrive Guardian - histórico de versões
 =========================================
 Mais recente no topo. Datas no formato MM/dd/yyyy.
+
+v0.4 - 11/29/2026
+- Não reinicia durante um envio grande (ex.: backup de projetos): se o OneDrive leu do disco
+  pelo menos MBLidosPor5MinIndicaEnvio (padrão 100 MB a cada 5 min), o tempo "travado" é zerado.
+  Calibrado no PC: varredura e ociosidade leem no máximo ~20 MB a cada 5 min; um envio real lê centenas.
+- O log de verificação mostra quantos MB o OneDrive leu desde a verificação anterior.
 
 v0.3 - 11/29/2026
 - Corrigido: a tarefa agendada só repetia depois do próximo logon (a repetição estava só no

@@ -12,21 +12,25 @@ Feito em PowerShell 5.1, que já vem no Windows. Não precisa instalar nada.
 A cada 5 minutos, uma Tarefa Agendada do seu usuário roda `OneDriveGuardian.ps1` uma vez:
 
 1. Se o OneDrive estiver fechado, abre com `OneDrive.exe /background`.
-2. Lê o relatório que o próprio OneDrive grava em
-   `%LOCALAPPDATA%\Microsoft\OneDrive\logs\Personal\SyncDiagnostics.log`
-   (varredura ativa, arquivos e alterações pendentes, bytes enviados, travamento detectado).
-3. Compara com a leitura anterior (`state.json`). Se ele está ocupado **e** nada
-   avançou, conta o tempo como "travado". Qualquer progresso zera esse tempo.
+2. **Arquivo sentinela** (sinal principal): mantém um arquivo minúsculo em
+   `OneDrive\.onedrive-guardian\sentinela.txt`, reescrito a cada 15 min depois de
+   sincronizado. Se ele não subir para a nuvem, o OneDrive não está enviando arquivos.
+3. **Relatório do OneDrive** (`%LOCALAPPDATA%\Microsoft\OneDrive\logs\Personal\SyncDiagnostics.log`):
+   usado só quando é recente (menos de 20 min), porque o OneDrive pode passar muito tempo sem
+   reescrevê-lo. Conta como travado se houver envios pendentes sem progresso ou se o próprio
+   OneDrive detectar travamento.
 4. Depois de `MinutosTravadoAntesDeAgir` minutos travado, faz as checagens de segurança:
    - Word, Excel ou PowerPoint com alterações não salvas: **adia**. Se não conseguir
      perguntar ao Office, também adia.
    - Download em andamento: **adia**.
-   - Arquivo da pasta OneDrive alterado nos últimos 2 minutos: **adia**.
+   - Documento (Word, Excel, PowerPoint, PDF...) da pasta OneDrive alterado nos últimos 2 minutos: **adia**.
+     Pastas de programação (`node_modules`, `.git` etc.) são ignoradas.
 5. Se tudo estiver seguro, fecha o OneDrive do jeito normal (`/shutdown`, que termina
    o que está fazendo) e reabre com `/background`. Se ele não fechar sozinho, **não força**
    (a menos que `ForcarFechamentoSeNaoFechar` seja `true`).
 6. No máximo `MaxReiniciosPor24h` reinícios em 24 h, com intervalo mínimo entre eles.
    Depois disso, só registra no log que precisa de verificação manual.
+   Adiamentos vão para o log no máximo a cada 30 min.
 
 Reiniciar o OneDrive não apaga arquivos locais. O que estava pendente continua no
 disco e é enviado quando ele volta.

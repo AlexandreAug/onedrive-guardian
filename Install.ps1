@@ -18,9 +18,15 @@ $psArgs = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidde
 $action = New-ScheduledTaskAction -Execute $conhost -Argument "--headless `"$ps`" $psArgs" -WorkingDirectory $PSScriptRoot
 
 $user = "$env:USERDOMAIN\$env:USERNAME"
-$trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
-$trigger.Delay = 'PT2M'
-$trigger.Repetition = (New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes $IntervaloMinutos)).Repetition
+$interval = New-TimeSpan -Minutes $IntervaloMinutos
+# Gatilho 1: ao fazer logon (com repetição).
+$tLogon = New-ScheduledTaskTrigger -AtLogOn -User $user
+$tLogon.Delay = 'PT2M'
+$tLogon.Repetition = (New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval $interval).Repetition
+# Gatilho 2: a partir de agora, repetindo para sempre. Sem ele a repetição do gatilho
+# de logon só começa no próximo logon, e a tarefa não roda de novo até lá.
+$tNow = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval $interval
+$trigger = @($tLogon, $tNow)
 
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable `
     -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -Hidden

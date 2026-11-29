@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  OneDrive Guardian v0.2 (histórico em CHANGELOG.txt): verifica se o OneDrive (conta pessoal) está travado em
+  OneDrive Guardian v0.3 (histórico em CHANGELOG.txt): verifica se o OneDrive (conta pessoal) está travado em
   "buscando alterações" / sem enviar arquivos e, se estiver, reinicia o OneDrive
   em segundo plano, só depois de checar que isso não arrisca dados.
 

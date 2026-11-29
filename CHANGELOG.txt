@@ -14,6 +14,9 @@ v0.2 - 11/29/2026
 - A checagem "arquivo sendo gravado" agora olha só documentos (Word, Excel, PowerPoint, PDF...)
   e ignora pastas de programação (node_modules, .git etc.), que adiavam o reinício para sempre.
 - Adiamentos de reinício são registrados no log no máximo a cada 30 min.
+- Testado no PC de destino em modo simulação (PowerShell 5.1): sem erros. O arquivo sentinela
+  sobe para a nuvem em ~5 min (estado 4 ou 10 = pendente, 2 = sincronizado). A decisão completa
+  (com as checagens de segurança) leva ~13 s.
 
 v0.1 - 11/29/2026
 - Primeira versão: script PowerShell executado a cada 5 min por Tarefa Agendada, sem janela.

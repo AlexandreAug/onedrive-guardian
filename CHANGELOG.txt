@@ -2,6 +2,12 @@ OneDrive Guardian - histórico de versões
 =========================================
 Mais recente no topo. Datas no formato MM/dd/yyyy.
 
+v0.3 - 11/29/2026
+- Corrigido: a tarefa agendada só repetia depois do próximo logon (a repetição estava só no
+  gatilho de logon). Install.ps1 agora cria também um gatilho a partir da instalação que repete
+  a cada 5 min para sempre. Reinstalar com Install.ps1 aplica a correção.
+- Instalado no PC de destino em modo simulação.
+
 v0.2 - 11/29/2026
 - Corrigido: o script falhava ao iniciar no PowerShell 5.1 (caminho da pasta do script vinha vazio).
 - Corrigido: erro "propriedade Count não encontrada" quando havia 0 ou 1 processo/documento.

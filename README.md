@@ -5,7 +5,7 @@ Monitor para Windows 11 que detecta quando o OneDrive pessoal fica travado em
 plano, sem janelas nem notificações. Antes, confere se o reinício não põe dados
 em risco.
 
-Versão atual: **0.2** (histórico em [CHANGELOG.txt](CHANGELOG.txt)).
+Versão atual: **0.3** (histórico em [CHANGELOG.txt](CHANGELOG.txt)).
 
 Feito em PowerShell 5.1, que já vem no Windows. Não precisa instalar nada.
 

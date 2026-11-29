@@ -5,7 +5,7 @@ Monitor para Windows 11 que detecta quando o OneDrive pessoal fica travado em
 plano, sem janelas nem notificações. Antes, confere se o reinício não põe dados
 em risco.
 
-Versão atual: **0.3** (histórico em [CHANGELOG.txt](CHANGELOG.txt)).
+Versão atual: **0.4** (histórico em [CHANGELOG.txt](CHANGELOG.txt)).
 
 Feito em PowerShell 5.1, que já vem no Windows. Não precisa instalar nada.
 
@@ -21,16 +21,18 @@ A cada 5 minutos, uma Tarefa Agendada do seu usuário roda `OneDriveGuardian.ps1
    usado só quando é recente (menos de 20 min), porque o OneDrive pode passar muito tempo sem
    reescrevê-lo. Conta como travado se houver envios pendentes sem progresso ou se o próprio
    OneDrive detectar travamento.
-4. Depois de `MinutosTravadoAntesDeAgir` minutos travado, faz as checagens de segurança:
+4. **Envio em andamento:** se o OneDrive leu muitos dados do disco desde a última verificação
+   (`MBLidosPor5MinIndicaEnvio`), ele está enviando arquivos, e o tempo "travado" é zerado.
+5. Depois de `MinutosTravadoAntesDeAgir` minutos travado, faz as checagens de segurança:
    - Word, Excel ou PowerPoint com alterações não salvas: **adia**. Se não conseguir
      perguntar ao Office, também adia.
    - Download em andamento: **adia**.
    - Documento (Word, Excel, PowerPoint, PDF...) da pasta OneDrive alterado nos últimos 2 minutos: **adia**.
      Pastas de programação (`node_modules`, `.git` etc.) são ignoradas.
-5. Se tudo estiver seguro, fecha o OneDrive do jeito normal (`/shutdown`, que termina
+6. Se tudo estiver seguro, fecha o OneDrive do jeito normal (`/shutdown`, que termina
    o que está fazendo) e reabre com `/background`. Se ele não fechar sozinho, **não força**
    (a menos que `ForcarFechamentoSeNaoFechar` seja `true`).
-6. No máximo `MaxReiniciosPor24h` reinícios em 24 h, com intervalo mínimo entre eles.
+7. No máximo `MaxReiniciosPor24h` reinícios em 24 h, com intervalo mínimo entre eles.
    Depois disso, só registra no log que precisa de verificação manual.
    Adiamentos vão para o log no máximo a cada 30 min.
 

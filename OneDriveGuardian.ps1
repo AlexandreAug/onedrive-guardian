@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  OneDrive Guardian v0.3 (histórico em CHANGELOG.txt): verifica se o OneDrive (conta pessoal) está travado em
+  OneDrive Guardian v0.4 (histórico em CHANGELOG.txt): verifica se o OneDrive (conta pessoal) está travado em
   "buscando alterações" / sem enviar arquivos e, se estiver, reinicia o OneDrive
   em segundo plano, só depois de checar que isso não arrisca dados.
 
@@ -57,6 +57,7 @@ $Defaults = @{
     AdiarSeOfficeComAlteracoesNaoSalvas = $true; AdiarSeArquivoModificadoNosUltimosSegundos = 120
     SegundosParaFecharOneDrive = 90; ForcarFechamentoSeNaoFechar = $false
     UsarArquivoSentinela = $true; ValoresSentinelaSincronizado = @(2)
+    MBLidosPor5MinIndicaEnvio = 50
     MinutosRelatorioValido = 20
     ExtensoesVerificadasAntesDeReiniciar = @('.doc', '.docx', '.docm', '.xls', '.xlsx', '.xlsm', '.ppt', '.pptx', '.pptm', '.one', '.vsdx', '.pdf')
     PastasIgnoradas = @('node_modules', '.git', '.next', '.venv', 'venv', '__pycache__', 'bin', 'obj', '.gradle', 'target', 'slprj', '.onedrive-guardian')
@@ -85,7 +86,7 @@ function Write-GLog([string]$Acao, [string]$Detalhe) {
 
 # ---------------------------------------------------------------- estado entre execuções
 function Get-State {
-    $s = @{ StuckSince = $null; LastRestarts = @(); Last = $null; LastStaleWarn = $null; LastLimitWarn = $null; LastDeferWarn = $null; CanaryWritten = $null }
+    $s = @{ StuckSince = $null; LastRestarts = @(); Last = $null; LastStaleWarn = $null; LastLimitWarn = $null; LastDeferWarn = $null; CanaryWritten = $null; Io = $null; LastUploadActivity = $null }
     if (Test-Path $StatePath) {
         try {
             $j = Get-Content $StatePath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -387,6 +388,30 @@ if ($d) {
         }
     }
 }
+
+# 4) Atividade de envio: quanto o OneDrive leu do disco desde a última verificação.
+#    Para enviar um arquivo ele precisa lê-lo; um backup grande em andamento aparece aqui.
+#    Enquanto houver leitura forte, o tempo "travado" não corre.
+$ioNow = 0
+foreach ($pp in $procs) {
+    try { $ioNow += [int64](Get-CimInstance Win32_Process -Filter "ProcessId=$($pp.Id)").ReadTransferCount } catch { }
+}
+$pidKey = (($procs.Id | Sort-Object) -join ',')
+$ioMB = $null
+if ($state.Io -and "$($state.Io.Pids)" -eq $pidKey) {
+    $prevAt = To-Date $state.Io.At
+    $mins = [Math]::Max(1, ($now - $prevAt).TotalMinutes)
+    $ioMB = ($ioNow - [int64]$state.Io.Bytes) / 1MB
+    if ($ioMB -ge ($Cfg.MBLidosPor5MinIndicaEnvio * $mins / 5)) { $state.LastUploadActivity = Iso $now }
+}
+$state.Io = @{ Pids = $pidKey; Bytes = $ioNow; At = Iso $now }
+$lua = To-Date $state.LastUploadActivity
+if ($lua) {
+    $sinceActivity = [int]($now - $lua).TotalMinutes
+    if ($canaryMin -gt $sinceActivity) { $canaryMin = $sinceActivity }
+    if ($reportMin -gt $sinceActivity) { $reportMin = $sinceActivity }
+}
+if ($null -ne $ioMB) { $why += ("OneDrive leu {0:N0} MB desde a última verificação" -f $ioMB) }
 
 $stuckMin = [Math]::Max($canaryMin, $reportMin)
 $busy = $stuckMin -gt 0

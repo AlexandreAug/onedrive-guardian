@@ -57,7 +57,7 @@ $Defaults = @{
     AdiarSeOfficeComAlteracoesNaoSalvas = $true; AdiarSeArquivoModificadoNosUltimosSegundos = 120
     SegundosParaFecharOneDrive = 90; ForcarFechamentoSeNaoFechar = $false
     UsarArquivoSentinela = $true; ValoresSentinelaSincronizado = @(2)
-    MBLidosPor5MinIndicaEnvio = 50
+    MBLidosPor5MinIndicaEnvio = 100
     MinutosRelatorioValido = 20
     ExtensoesVerificadasAntesDeReiniciar = @('.doc', '.docx', '.docm', '.xls', '.xlsx', '.xlsm', '.ppt', '.pptx', '.pptm', '.one', '.vsdx', '.pdf')
     PastasIgnoradas = @('node_modules', '.git', '.next', '.venv', 'venv', '__pycache__', 'bin', 'obj', '.gradle', 'target', 'slprj', '.onedrive-guardian')
